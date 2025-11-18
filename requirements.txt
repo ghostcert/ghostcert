@@ -1,0 +1,26 @@
+advertorch
+blessings
+cffi
+cycler
+gpustat
+kiwisolver
+matplotlib
+numpy
+nvidia-ml-py3
+pandas
+patsy
+Pillow
+# prox-tv
+psutil
+pycparser
+pyparsing
+python-dateutil
+pytz
+scipy
+seaborn
+setGPU
+six
+statsmodels
+# torch
+# torchvision
+pip install "rembg[gpu]"

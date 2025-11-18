@@ -1,0 +1,63 @@
+Not using previous approach
+/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+loaded smoothed classifier instance!
+Certifying ...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:18<00:00, 18.92s/it]100%|██████████| 1/1 [00:18<00:00, 18.92s/it]
+  0%|          | 0/10 [00:00<?, ?it/s]  0%|          | 0/10 [00:09<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/tash/Spoofing/generate_desired_image_ids.py", line 230, in <module>
+    main(args)
+  File "/home/tash/Spoofing/generate_desired_image_ids.py", line 181, in main
+    smoothed_classifier.certify(
+  File "./DensePure/core.py", line 49, in certify
+    counts_estimation, n_predictions = self._sample_noise(x, n, batch_size, clustering_method, sample_id)
+  File "./DensePure/core.py", line 149, in _sample_noise
+    predictions = self.base_classifier(batch + noise, sample_id).argmax(1)
+  File "/home/tash/Spoofing/models.py", line 69, in __call__
+    x = self.diffusion_denoiser(x)
+  File "/home/tash/Spoofing/models.py", line 42, in diffusion_denoiser
+    return self.runner.image_editing_sample_grad((x - 0.5) * 2, bs_id=self.counter.item(), tag=self.tag, sigma=self.args.sigma)
+  File "./DensePure/runners/diffpure_guided_densepure.py", line 245, in image_editing_sample_grad
+    out = self.diffusion.p_sample(
+  File "./DensePure/guided_diffusion/gaussian_diffusion.py", line 446, in p_sample
+    out = self.p_mean_variance(
+  File "./DensePure/guided_diffusion/respace.py", line 91, in p_mean_variance
+    return super().p_mean_variance(self._wrap_model(model), *args, **kwargs)
+  File "./DensePure/guided_diffusion/gaussian_diffusion.py", line 259, in p_mean_variance
+    model_output = model(x, self._scale_timesteps(real_t), **model_kwargs)
+  File "./DensePure/guided_diffusion/respace.py", line 128, in __call__
+    return self.model(x, new_ts, **kwargs)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "./DensePure/guided_diffusion/unet.py", line 656, in forward
+    h = module(h, emb)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "./DensePure/guided_diffusion/unet.py", line 75, in forward
+    x = layer(x, emb)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "./DensePure/guided_diffusion/unet.py", line 232, in forward
+    return checkpoint(
+  File "./DensePure/guided_diffusion/nn.py", line 135, in checkpoint
+    return func(*inputs)
+  File "./DensePure/guided_diffusion/unet.py", line 251, in _forward
+    h = out_norm(h) * (1 + scale) + shift
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "./DensePure/guided_diffusion/nn.py", line 15, in forward
+    return super().forward(x.float()).type(x.dtype)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/modules/normalization.py", line 313, in forward
+    return F.group_norm(input, self.num_groups, self.weight, self.bias, self.eps)
+  File "/home/tash/miniconda3/envs/new_env_spoofing/lib/python3.9/site-packages/torch/nn/functional.py", line 2965, in group_norm
+    return torch.group_norm(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.79 GiB. GPU 0 has a total capacity of 47.41 GiB of which 2.72 GiB is free. Process 1567322 has 2.40 GiB memory in use. Process 1567324 has 2.40 GiB memory in use. Including non-PyTorch memory, this process has 19.94 GiB memory in use. Process 1573062 has 19.94 GiB memory in use. Of the allocated memory 14.73 GiB is allocated by PyTorch, and 4.89 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

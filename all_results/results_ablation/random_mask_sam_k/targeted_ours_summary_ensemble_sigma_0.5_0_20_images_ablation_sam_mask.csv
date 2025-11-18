@@ -1,0 +1,3 @@
+Distortion limit,Number of images,ASR count,ASR,ASR count (abstain),ASR (abstain),Average Radius,Average Radius (excluding all abstains),Radius (spoofed)
+2,20,0,0.0,0,0.0,1.0798552897155356,1.0798552897155356,-1
+10,20,0,0.0,1,0.05,0.9573824344625821,1.0077709836448232,-1
