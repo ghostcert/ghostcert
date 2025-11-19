@@ -5,7 +5,9 @@
 + We have an additional variant of the Shadow Attack, which is bound to perturbation limits similar to our attack
 so that the L2-norm of the perturbation is always capped at epsilon.
 
-### Simplest way to run and test out our attack(s)
+**Code release** for [Certified but Fooled! Breaking Certified Defences with Ghost Certificates](https://arxiv.org/abs/2511.14003)
+
+### Quick Start: Simplest way to run and test out our attack(s)
 
 
 #### Convolutional model (ResNet50)
@@ -87,7 +89,7 @@ Run the Python script generate_original_images.py to generate original images fo
 + To run shadow attack, run either run_vanilla_shadow_resnet.sh, run_vanilla_shadow_ensemble.sh or run_vanilla_shadow_densepure.sh (please note the parameters). The attacks can be targeted/untargeted or targeted-abstain. Each .sh file contains 3 different scripts to run 3 different attacks (diff sigma level). You may need to comment out some so that the GPU workload is managed well.
 + To run bounded shadow attack, run either run_shadow_eps_limits_resnet.sh, run_shadow_eps_limits_ensemble.sh or run_shadow_eps_limits_densepure.sh (please note the parameters). The attacks can be targeted/untargeted or targeted-abstain. Each .sh file contains 3 different scripts to run 3 different attacks (diff sigma level). You may need to comment some so that the GPU workload is managed well. Some of the .sh files may have code blocks that were used to run the attack at a particular setting and may not always correspond to sigma values.
 
-#### References:
+#### Some notable References:
 1. [Randomized smoothing](https://github.com/locuslab/smoothing)
 2. [Smoothing ensembles](https://github.com/eth-sri/smoothing-ensembles)
 3. [DensePure](https://github.com/Jayfeather1024/DensePure)
